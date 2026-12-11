@@ -1,10 +1,11 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { UserRoles } from "./types";
 
 // Stops a server action unless the logged-in user has the given role.
 // Pages hide buttons from the wrong role, but a server action can still be
 // called directly, so each action checks for itself.
-export async function requireRole(role: string){
+export async function requireRole(role: UserRoles){
     const session = await getServerSession(authOptions);
 
     if ( (!session) || (session.user.role !== role) ){

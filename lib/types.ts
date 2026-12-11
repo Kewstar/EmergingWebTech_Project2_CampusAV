@@ -7,3 +7,10 @@
  *  - depot_staff 
  */
 export type UserRoles = "coordinator" | "depot_staff";
+
+
+export interface Equipment {
+    id: number;
+    name: string; 
+    description: string;
+} 

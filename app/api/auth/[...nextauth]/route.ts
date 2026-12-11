@@ -59,12 +59,14 @@ export const authOptions: NextAuthOptions = {
         async jwt({ token, user }) {
             if (user) {
                 token.role = user.role;
+                token.displayName = user.displayName; 
             }
             return token;
         },
         // copy the role from the token onto the session object
         async session({ session, token }) {
             session.user.role = token.role;
+            session.user.displayName = token.displayName;
             return session;
         }
     },
