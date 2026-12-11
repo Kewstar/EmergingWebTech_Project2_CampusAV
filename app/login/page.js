@@ -55,7 +55,6 @@ export default function LoginPage() {
         <button type="submit">Login</button>
       </form>
 
-      <p>Not registered? <Link href="/register">Sign up</Link></p>
     </div>
   );
 }

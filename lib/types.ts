@@ -6,4 +6,4 @@
  *  - coordinator 
  *  - depot_staff 
  */
-type userRoles = "coordinator" | "depot_staff";
+export type UserRoles = "coordinator" | "depot_staff";

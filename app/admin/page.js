@@ -5,7 +5,7 @@ import Link from "next/link";
 export default async function AdminPage() {
   const session = await getServerSession(authOptions);
 
-  if (!session || session.user.accessLevel !== "admin") {
+  if (!session || session.user.role !== "admin") {
     return (
       <div style={{ textAlign: "center", marginTop: "3rem" }}>
         <h2>Access Denied</h2>

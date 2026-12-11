@@ -2,14 +2,8 @@ const sqlite3 = require('sqlite3');
 const sqlite = require('sqlite');
 const bcrypt = require("bcrypt");
 
-
 // Open a connection to SQLite database
-async function openDB() {
-    return sqlite.open({
-        filename: './mohawk_av_equipment.db',
-        driver: sqlite3.Database
-    });
-}
+import { openDB } from './lib/openDB';
 
 
 // INSERT COL ORDER: [email, password, displayName, role]
