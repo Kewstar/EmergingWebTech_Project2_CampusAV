@@ -6,6 +6,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
+    "typecheck": "npx tsc --noEmit",
     "lint": "eslint"
   },
   "dependencies": {
@@ -18,7 +19,11 @@
     "sqlite3": "^5.1.7"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.0.1"
+    "eslint-config-next": "16.0.1",
+    "typescript": "^6.0.3"
   }
 }

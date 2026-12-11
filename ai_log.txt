@@ -1,0 +1,116 @@
+
+ 
+----------------------------------------------------------------------
+[1] USER (13:18)
+----------------------------------------------------------------------
+can you make 10 equipment items in this format
+```
+// INSERT COL ORDER: [email, password, displayName, role]
+const usersToInsert = [
+    [ "test@example.com",   "password123",  "Test User",    "member" ],
+    // Admin user so role-based access can actually be tested
+    [ "admin@example.com",  "adminpass",    "Site Admin",   "admin"  ]
+];
+```
+
+for requesting, approving, and returning borrowed campus equipment (audio-visual gear, laptop carts, and similar items).
+```
+using the table format: 
+        CREATE TABLE IF NOT EXISTS equipment(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            description TEXT NOT NULL
+        )
+```
+ 
+[1] ASSISTANT
+----------------------------------------------------------------------
+// Seed data — column order: [name, description]
+const equipmentToInsert = [
+    ["Epson Portable Projector",   "1080p LCD projector, 3,600 lumens, HDMI/VGA inputs. Includes carry case, power cable, and remote."],
+    ["Laptop Cart (30 Units)",     "Locking mobile charging cart with 30 Windows laptops. Requires a key from the AV desk."],
+    ["Shure Wireless Mic Kit",     "Two handheld wireless microphones with receiver and spare AA batteries. Range approximately 90 m."],
+    ["Portable PA Speaker",        "Battery-powered 12\" speaker with built-in mixer, Bluetooth, and two XLR inputs. Runs about 8 hours per charge."],
+    ["Canon DSLR Camera Kit",      "Canon EOS Rebel with 18-55mm lens, two batteries, charger, 64 GB SD card, and padded bag."],
+    ["Video Tripod",               "Aluminum fluid-head tripod, extends to 165 cm. Fits most cameras and camcorders."],
+    ["Document Camera",            "USB/HDMI document camera with flexible arm and LED light for showing printed pages and objects."],
+    ["Portable Projection Screen", "100\" pull-up tripod screen, 16:9 ratio. Folds into a carry case for transport."],
+    ["iPad Cart (20 Units)",       "Locking charging cart with 20 iPads and Apple Pencils. Must be returned to the AV desk the same day."],
+    ["HDMI Adapter Kit",           "Adapters for USB-C, Mini DisplayPort, and Lightning to HDMI, plus a 5 m HDMI cable."]
+];
+ 
+ 
+----------------------------------------------------------------------
+[2] USER (14:31)
+----------------------------------------------------------------------
+Can you help me convert my existing js next project into a ts next projet.
+ 
+[2] ASSISTANT
+----------------------------------------------------------------------
+1. npm install --save-dev typescript @types/react @types/react-dom @types/node
+2. Create an empty tsconfig.json, run npm run dev - Next fills it in
+   and creates next-env.d.ts. Move any jsconfig.json "paths" over,
+   then delete jsconfig.json.
+3. Rename files: JSX files (pages, layouts, components) -> .tsx;
+   plain logic (utils, API routes, db helpers) -> .ts.
+   PowerShell (scope to a folder, NOT the project root):
+       Get-ChildItem -Path .\app -Recurse -Include *.js,*.jsx |
+         Rename-Item -NewName { $_.Name -replace '\.jsx?$', '.tsx' }
+   Next 15+: next.config.js -> next.config.ts using
+   `import type { NextConfig } from 'next'` and `export default`.
+4. Find errors with: npx tsc --noEmit
+   Common fixes: typed props, useState<T>(), NextRequest/NextResponse
+   in route handlers, shared types in types/index.ts.
+5. Gradual migration: "strict": false at first, keep "allowJs": true,
+   finish with npm run build.
+ 
+ 
+----------------------------------------------------------------------
+[3] USER (14:34)
+----------------------------------------------------------------------
+Shared tsconfig.json. Error: Option 'moduleResolution=node10' is
+deprecated and will stop functioning in TypeScript 7.0.
+ 
+[3] ASSISTANT
+----------------------------------------------------------------------
+Fix: change
+    "moduleResolution": "node"
+to
+    "moduleResolution": "bundler"
+ 
+"bundler" is the correct mode for Next.js (Next bundles the code
+itself; supports package.json "exports", no file extensions needed on
+imports). Don't use "ignoreDeprecations": "6.0" - it only hides the
+warning and will break with TS 7. Restart dev server / TS Server.
+If Next reverts it to "node", upgrade Next (npm install next@latest).
+ 
+ 
+----------------------------------------------------------------------
+[4] USER (14:37)
+----------------------------------------------------------------------
+can you write a description blurb for 
+    <h2 className='title'>Mohawk College's Campus AV & Equipment Loans</h2>
+ 
+[4] ASSISTANT
+----------------------------------------------------------------------
+Short:
+    <p className='subtitle'>Borrow projectors, laptop carts, cameras,
+    and more for your classes, events, and projects.</p>
+ 
+Medium (recommended):
+    <p className='description'>
+        Need a projector for a presentation or a laptop cart for your
+        class? Browse available audio-visual gear and campus equipment,
+        submit a loan request in minutes, and track it from approval
+        to return.
+    </p>
+ 
+Longer:
+    <p className='description'>
+        Mohawk College's equipment loan service makes it easy for
+        students and staff to borrow audio-visual gear, laptop carts,
+        cameras, and other campus equipment. Submit a request, keep
+        your status code, and check back anytime to see whether your
+        request has been approved, picked up, or returned.
+    </p>
+ 
