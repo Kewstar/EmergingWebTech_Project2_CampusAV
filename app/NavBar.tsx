@@ -16,10 +16,6 @@ export default function NavBar() {
             <Link href={"/request"}>Request Equipment</Link>
             <Link href={"/status"}>Search Equipment Status</Link>
 
-            <Link href="/server-protected">Server-Protected</Link>
-            <Link href="/client-protected">Client-Protected</Link>
-            <Link href="/settings">Settings</Link>
-
             {isAuthenticated && isDepotStaff && (
                 <Link href="/depot_staff">Depot Staff</Link>
             )}
@@ -30,11 +26,10 @@ export default function NavBar() {
 
             {isAuthenticated ? (
                 <button onClick={() => signOut({ callbackUrl: "/" })}>Logout</button>
-            ) : (
-                <>
-                  <Link href="/login">Login</Link>
-                </>
-            )}
+                ) : (
+                    <Link href="/login">Login</Link>
+                )
+            }
         </nav>
     );
 }

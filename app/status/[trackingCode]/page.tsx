@@ -1,5 +1,5 @@
 import { openDB } from "@/lib/openDB";
-import { RequestWithItem } from "@/lib/types";
+import { RequestFullData, RequestWithItem } from "@/lib/types";
 import Link from "next/link";
 
 
@@ -34,52 +34,67 @@ export default async function EquipmentStatusPage({ params }: EquipmentStatusPag
         );
     }
 
-return (
-    <div>
-        <h2>Request {data.trackingCode}</h2>
+    return (
+        <div>
+            <h2>Request {data.trackingCode}</h2>
 
-        <table>
-            <tbody>
-                <tr>
-                    <th>Item</th>
-                    <td>{data.itemName}</td>
-                </tr>
-                <tr>
-                    <th>Description</th>
-                    <td>{data.itemDescription}</td>
-                </tr>
-                <tr>
-                    <th>Status</th>
-                    <td>{data.status}</td>
-                </tr>
-                <tr>
-                    <th>Requested On</th>
-                    <td>{data.dateRequested}</td>
-                </tr>
-                <tr>
-                    <th>Needed</th>
-                    <td>{data.startDate} to {data.endDate}</td>
-                </tr>
-                <tr>
-                    <th>Reason / Event</th>
-                    <td>{data.reasonOrEvent}</td>
-                </tr>
-                <tr>
-                    <th>Picked Up</th>
-                    <td>{data.pickedUp ? "Yes" : "No"}</td>
-                </tr>
-                <tr>
-                    <th>Returned</th>
-                    <td>{data.returned ? "Yes" : "No"}</td>
-                </tr>
-                <tr>
-                    <th>Notes</th>
-                    <td>{data.notes || "None"}</td>
-                </tr>
-            </tbody>
-        </table>
+            <table>
+                <tbody>
+                    <tr>
+                        <th>Item</th>
+                        <td>{data.itemName}</td>
+                    </tr>
+                    <tr>
+                        <th>Description</th>
+                        <td>{data.itemDescription}</td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>{data.status}</td>
+                    </tr>
+                    <tr>
+                        <th>Requested On</th>
+                        <td>{data.dateRequested}</td>
+                    </tr>
+                    <tr>
+                        <th>Needed</th>
+                        <td>{data.startDate} to {data.endDate}</td>
+                    </tr>
+                    <tr>
+                        <th>Reason / Event</th>
+                        <td>{data.reasonOrEvent}</td>
+                    </tr>
+                    <tr>
+                        <th>Picked Up</th>
+                        <td>{data.pickedUp ? "Yes" : "No"}</td>
+                    </tr>
+                    <tr>
+                        <th>Returned</th>
+                        <td>{data.returned ? "Yes" : "No"}</td>
+                    </tr>
+                    <tr>
+                        <th>Notes</th>
+                        <td>{data.notes || "None"}</td>
+                    </tr>
+                </tbody>
+            </table>
 
-        <Link href="/status">Search another code</Link>
-    </div>
-);
+            <Link href="/status">Search another code</Link>
+        </div>
+    );
+}
+
+
+export async function generateStaticParams() {
+    const db = await openDB();
+    const rows: Pick<RequestFullData, "trackingCode">[] = await db.all(`
+        SELECT trackingCode 
+        FROM requests 
+        ORDER BY id DESC 
+        LIMIT 5`
+    );
+    
+    return rows.map((row) => ({ 
+        trackingCode: row.trackingCode 
+    }));
 }
