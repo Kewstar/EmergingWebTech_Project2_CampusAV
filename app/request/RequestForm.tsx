@@ -26,6 +26,7 @@ export function RequestForm({ allEquipment }: RequestFormProps) {
 
     async function handleOnSubmit(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
+        setTrackingCode("");
 
         const values = {
             itemId:        itemId.trim(),
@@ -64,6 +65,9 @@ export function RequestForm({ allEquipment }: RequestFormProps) {
         }
 
         setFormErrorMsgs(errors); 
+
+        if (errors.length > 0)
+            return;
 
         const code = await submitRequest({
             itemId:        Number(values.itemId),

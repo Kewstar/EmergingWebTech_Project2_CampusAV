@@ -1,5 +1,5 @@
 
-export const MAX_LOAN_DAYS = 14;
+export const MAX_LOAN_DAYS = 30;
 
 /** Form-level error messages shown on request equipment form. */
 export const FORM_ERROR_MESSAGES = {
