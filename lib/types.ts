@@ -15,14 +15,39 @@ export interface Equipment {
     description: string;
 } 
 
-
-export type EquipmentRequest = {
+/** Full data shape of the requests table. */
+export interface RequestFullData {
+    id: number;
     itemId: number;
     requestedBy: string;
     dept: string;
     contactEmail: string;
+
+    dateRequested: string;
     startDate: string;
     endDate: string;
     reasonOrEvent: string;
+
+    status: string;
+    pickedUp: 0 | 1;
+    returned: 0 | 1;
+
+    trackingCode: string;
+    notes: string | null;
+}
+
+
+
+export interface EquipmentRequest extends Omit<
+    RequestFullData,
+    "id" | "dateRequested" | "status" | "pickedUp" | "returned" | "trackingCode" | "notes"
+> {
     notes?: string;
+}
+
+
+/** Request data + plus the name & description of the equipment being requsted. */
+export type RequestWithItem = RequestFullData & {
+    itemName: string;
+    itemDescription: string;
 };

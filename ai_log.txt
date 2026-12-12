@@ -180,3 +180,134 @@ return {
 ```
 Your current `strict: false` setting doesn't flag the mismatch, but `String()` keeps the type correct.
  
+
+[USER]
+Uploaded files: types.ts, route.ts, NavBar.js, initdb.js 
+
+can you create an interface for the following sqlite table data of a request:
+```
+        CREATE TABLE IF NOT EXISTS requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            itemId INTEGER NOT NULL,
+            requestedBy TEXT NOT NULL,
+            dept TEXT NOT NULL,
+            contactEmail TEXT NOT NULL,
+            
+            dateRequested TEXT NOT NULL,
+            startDate TEXT NOT NULL,
+            endDate TEXT NOT NULL,
+            reasonOrEvent TEXT NOT NULL,
+            
+            status TEXT NOT NULL,
+            pickedUp INTEGER NOT NULL DEFAULT 0,
+            returned INTEGER NOT NULL DEFAULT 0,
+            
+            trackingCode TEXT UNIQUE NOT NULL,
+            notes TEXT
+        )
+```
+ 
+ 
+[ASSISTANT]
+Here's an interface for a full row of the `requests` table, as SQLite returns it:
+
+```ts
+// lib/types.ts
+
+/** A full row from the `requests` table. */
+export interface EquipmentRequest {
+    id: number;
+    itemId: number;
+    requestedBy: string;
+    dept: string;
+    contactEmail: string;
+
+    dateRequested: string;   // "YYYY-MM-DD"
+    startDate: string;       // "YYYY-MM-DD"
+    endDate: string;         // "YYYY-MM-DD"
+    reasonOrEvent: string;
+
+    status: string;
+    pickedUp: 0 | 1;         // SQLite has no boolean type, so this is stored as 0/1
+    returned: 0 | 1;
+
+    trackingCode: string;
+    notes: string | null;
+}
+```
+
+**Field types:**
+- **`pickedUp` and `returned`:** these come back as `0` or `1`, not `true`/`false`. Check them with `request.pickedUp === 1`, or `!!request.pickedUp` if you need a boolean.
+- **`notes`:** typed `string | null` rather than optional, because the column always exists in a row; it's just `NULL` when empty.
+- **`status`:** once you've settled on the values, you can tighten it to a union like `"pending" | "approved" | "declined" | "returned"`, the same way `UserRoles` works. TypeScript will then catch typos in status comparisons.
+
+To use it with `db.get`, pass it as the type parameter:
+
+```ts
+const request = await db.get<EquipmentRequest>(
+    "SELECT * FROM requests WHERE trackingCode = ?",
+    [code]
+);
+// request is EquipmentRequest | undefined
+```
+ 
+ 
+[USER]
+```
+/** Full data shape of the requests table. */
+export interface RequestFullData {
+    id: number;
+    itemId: number;
+    requestedBy: string;
+    dept: string;
+    contactEmail: string;
+
+    dateRequested: string;
+    startDate: string;
+    endDate: string;
+    reasonOrEvent: string;
+
+    status: string;
+    pickedUp: 0 | 1;
+    returned: 0 | 1;
+
+    trackingCode: string;
+    notes: string | null;
+}
+
+
+export interface EquipmentRequest  {
+    itemId: number;
+    requestedBy: string;
+    dept: string;
+    contactEmail: string;
+    
+    startDate: string;
+    endDate: string;
+    reasonOrEvent: string;
+    
+    notes?: string;
+};
+```
+can you only include / exclude duplicate values in equipment request
+ 
+ 
+[ASSISTANT]
+Derive `EquipmentRequest` from `RequestFullData` with `Omit`, which leaves out the columns the server fills in. That way each field is only written once:
+
+```ts
+export interface EquipmentRequest extends Omit<
+    RequestFullData,
+    "id" | "dateRequested" | "status" | "pickedUp" | "returned" | "trackingCode" | "notes"
+> 
+```
+
+If you'd rather list the fields to keep instead of the ones to drop, Pick does the same thing:
+
+```ts
+export interface EquipmentRequest extends Pick<
+    RequestFullData,
+    "itemId" | "requestedBy" | "dept" | "contactEmail" | "startDate" | "endDate" | "reasonOrEvent"
+> 
+```
+Either way, if you change a field's type in RequestFullData, EquipmentRequest picks up the change automatically. Omit also picks up any new columns you add later, which suits a submission type as long as the new column is something users submit. Pick only includes what you list.

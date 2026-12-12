@@ -13,6 +13,7 @@ export default function NavBar() {
             <Link href="/">Home</Link>
             <Link href={"/equipment"}>Equipment</Link>
             <Link href={"/request"}>Request Equipment</Link>
+            <Link href={"/status"}>Search Equipment Status</Link>
 
             <Link href="/server-protected">Server-Protected</Link>
             <Link href="/client-protected">Client-Protected</Link>
