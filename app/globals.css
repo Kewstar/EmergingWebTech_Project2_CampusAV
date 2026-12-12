@@ -1,0 +1,11 @@
+
+
+.FormBox label {
+    display: block;
+    font-weight: bold;
+}
+
+.R {
+    color: red;
+    font-size: 0.9rem;
+}

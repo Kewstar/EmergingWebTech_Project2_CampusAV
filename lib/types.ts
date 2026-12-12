@@ -14,3 +14,15 @@ export interface Equipment {
     name: string; 
     description: string;
 } 
+
+
+export type EquipmentRequest = {
+    itemId: number;
+    requestedBy: string;
+    dept: string;
+    contactEmail: string;
+    startDate: string;
+    endDate: string;
+    reasonOrEvent: string;
+    notes?: string;
+};

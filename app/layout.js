@@ -1,5 +1,6 @@
 import SessionWrapper from "./SessionWrapper";
 import NavBar from "./NavBar";
+import "./globals.css";
 
 export default function RootLayout({ children }) {
   return (

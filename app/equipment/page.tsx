@@ -1,14 +1,8 @@
-import { openDB } from "@/lib/openDB";
-import { Equipment } from "@/lib/types";
+import { getAllEquipment } from "@/lib/getAllEquipment";
 
 
 export default async function EquipmentPage() {
-    const db = await openDB();
-    const allEquipment: Equipment[] = await db.all(`
-        SELECT *
-        FROM equipment
-        ORDER BY name
-    `);
+    const allEquipment = await getAllEquipment();
 
 
     return (

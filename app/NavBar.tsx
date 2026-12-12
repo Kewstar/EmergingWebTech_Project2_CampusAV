@@ -12,7 +12,7 @@ export default function NavBar() {
         <nav style={{ padding: "1rem", borderBottom: "1px solid #ccc", textAlign: "center" }}>
             <Link href="/">Home</Link>
             <Link href={"/equipment"}>Equipment</Link>
-            <Link href={"/request"}>Equipment</Link>
+            <Link href={"/request"}>Request Equipment</Link>
 
             <Link href="/server-protected">Server-Protected</Link>
             <Link href="/client-protected">Client-Protected</Link>
