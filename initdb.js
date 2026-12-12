@@ -134,6 +134,18 @@ async function initDB() {
     }
 
 
+    await db.exec(`
+        DROP TABLE IF EXISTS settings    
+    `);
+    await db.exec(`
+        CREATE TABLE IF NOT EXISTS settings (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            apiEnabled INTEGER NOT NULL DEFAULT 1
+        )
+    `);
+    await db.run(`INSERT INTO settings (id, apiEnabled) VALUES (1, 1)`)
+
+
 
     await db.close();
 }

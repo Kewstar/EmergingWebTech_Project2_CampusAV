@@ -9,11 +9,17 @@
 export type UserRoles = "coordinator" | "depot_staff";
 
 
+export interface AppSettings {
+    apiEnabled: 0 | 1;
+}
+
+
 export interface Equipment {
     id: number;
     name: string; 
     description: string;
 } 
+
 
 /** Full data shape of the requests table. */
 export interface RequestFullData {
