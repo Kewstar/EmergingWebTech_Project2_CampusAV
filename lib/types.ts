@@ -51,3 +51,11 @@ export type RequestWithItem = RequestFullData & {
     itemName: string;
     itemDescription: string;
 };
+
+
+export type PendingItemRequest = RequestWithItem & {
+    hasConflict: boolean;
+}
+
+
+export type requestStatus = "approved" | "denied";
