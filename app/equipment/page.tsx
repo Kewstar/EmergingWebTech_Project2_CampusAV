@@ -1,5 +1,6 @@
 import { getAllEquipment } from "@/lib/getAllEquipment";
 
+export const revalidate = 60;
 
 export default async function EquipmentPage() {
     const allEquipment = await getAllEquipment();

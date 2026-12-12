@@ -21,7 +21,7 @@ export default function NavBar() {
             <Link href="/settings">Settings</Link>
 
             {isAuthenticated && isDepotStaff && (
-                <Link href="/admin">Admin</Link>
+                <Link href="/depot_staff">Depot Staff</Link>
             )}
 
             {isAuthenticated && isCoordintor && (

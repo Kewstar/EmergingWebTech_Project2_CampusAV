@@ -31,6 +31,7 @@ async function handleRequest(
     );
 
     revalidatePath("/coordinator");
+    revalidatePath("/depot_staff");
     revalidatePath(`/status/${request.trackingCode}`);
 }
 

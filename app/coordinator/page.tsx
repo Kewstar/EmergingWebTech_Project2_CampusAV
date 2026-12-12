@@ -36,7 +36,7 @@ export default async function CoordinatorPage() {
     const approvedRequests = await db.all<RequestFullData[]>(`
         SELECT *
         FROM requests
-        WHERE status = 'approved'
+        WHERE status = 'approved' AND returned = 0
     `);
 
 
